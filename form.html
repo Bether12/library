@@ -7,6 +7,36 @@
     <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+    <h1>Fill in the book information</h1>
+    <form action="">
+        <div class="field">
+            <label for="title">Title</label>
+            <input type="text" name="title" id="title" placeholder="The Hobbit" required>
+        </div>
+        <div class="field">
+            <label for="author">Author</label>
+            <input type="text" name="author" id="author" placeholder="J.R.R. Tolkien" required>
+        </div>
+        <div class="field">
+            <label for="has-read">I have read it</label>
+            <input type="radio" name="has-read" id="has-read" value="yes" required>
+        </div>
+        <div class="field">
+            <label for="has-read">I have not read it</label>
+            <input type="radio" name="has-read" id="has-not-read" value="no">
+        </div>
+        <div class="field">
+            <label for="notes">Additional information about the book</label>
+            <textarea name="notes" id="notes"></textarea>
+        </div>
+        <div class="field">
+            <label for=""></label>
+            <input type="text">
+        </div>
+        <div class="field">
+            <button type="submit"><a href="./index.html">Add Book</a></button>
+        </div>
+    </form>
     <script src="./script.js"></script>
 </body>
 </html>
