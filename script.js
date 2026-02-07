@@ -28,6 +28,7 @@ function showLibrary(){
         }
         const bookCard = document.createElement("div");
         bookCard.classList.add("card");
+        bookCard.dataset.id = book.id;
 
         const title = document.createElement("p");
         title.textContent="Title: "+book.title;
