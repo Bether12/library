@@ -51,11 +51,12 @@ function showLibrary(){
 }
 
 const addBook = document.querySelector("#addBook")
-//TODO: erase info from previous entries at dialog
+
 addBook.addEventListener("click", ()=>{
-    dialog.showModal();
     const form = document.querySelector("form");
     const add = document.querySelector("#add");
+    form.reset();
+    dialog.showModal();
     add.addEventListener("click", (e)=>{
         if(!form.checkValidity()){
             return;
