@@ -1,6 +1,8 @@
-let library = [{title: "The Hobbit", author: "J. R. R. Tolkien", pages: 295, hasRead: "no", notes: "A classic novel"}];
+let library = [];
 
 const shelf = document.querySelector(".shelf");
+shelf.textContent="It seems that your library is empty. Add books with the button below.";
+const dialog = document.querySelector("dialog");
 
 function Book(title, author, pages, hasRead, notes){
     if(!new.target){
@@ -48,4 +50,21 @@ function showLibrary(){
     
 }
 
-showLibrary();
+const addBook = document.querySelector("#addBook")
+//TODO: erase info from previous entries at dialog
+addBook.addEventListener("click", ()=>{
+    dialog.showModal();
+    const form = document.querySelector("form");
+    const add = document.querySelector("#add");
+    add.addEventListener("click", (e)=>{
+        if(!form.checkValidity()){
+            return;
+        }
+        e.preventDefault();
+        shelf.textContent='';
+        addBookToLibrary(form.elements["title"].value, form.elements["author"].value, 
+            form.elements["pages"].value, form.elements["has-read"].value, form.elements["notes"].value);
+        dialog.close();
+        showLibrary();
+    });
+});
