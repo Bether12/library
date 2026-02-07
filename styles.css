@@ -45,6 +45,10 @@ form .field.radio{
     align-items: center;
 }
 
+form .field.button{
+    align-items: center;
+}
+
 .shelf{
     display: flex;
     flex-wrap: wrap;
