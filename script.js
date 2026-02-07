@@ -21,6 +21,9 @@ function addBookToLibrary(title, author, pages, hasRead, notes){
 
 function showLibrary(){
     for (let book of library){
+        if(!shelf){
+            return;
+        }
         const bookCard = document.createElement("div");
         bookCard.classList.add("card");
 
