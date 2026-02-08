@@ -14,15 +14,15 @@
         <form method="dialog">
             <div class="field">
                 <label for="title">Title</label>
-                <input type="text" name="title" id="title" placeholder="The Hobbit" required>
+                <input type="text" name="title" id="title" placeholder="The Hobbit" minlength="4" required>
             </div>
             <div class="field">
                 <label for="author">Author</label>
-                <input type="text" name="author" id="author" placeholder="J.R.R. Tolkien" required>
+                <input type="text" name="author" id="author" placeholder="J.R.R. Tolkien" minlength="4" required>
             </div>
             <div class="field">
                 <label for="pages">Number of Pages</label>
-                <input type="number" name="pages" id="pages" placeholder="295" required>
+                <input type="number" name="pages" id="pages" placeholder="295" min="1" required>
             </div>
             <div class="field radio">
                 <label for="has-read">I have read it</label>
