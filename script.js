@@ -22,11 +22,7 @@ function addBookToLibrary(title, author, pages, hasRead, notes){
 }
 
 function showLibrary(){
-    if(shelf.hasChildNodes()){
-        for(child of shelf.childNodes){
-            child.remove();
-        }
-    }
+    shelf.innerHTML='';
     for (let book of library){
         if(!shelf){
             return;
