@@ -50,7 +50,7 @@ function showLibrary(){
         const remove = document.createElement("button");
         remove.classList.add("remove");
         remove.textContent="Remove Book";
-        //TODO: Implement readStatus
+        
         const readStatus = document.createElement("button");
         readStatus.classList.add("read-status");
         readStatus.textContent="Change Read";
@@ -80,11 +80,22 @@ form.addEventListener("submit", (e)=>{
 
 shelf.addEventListener("click", (e)=>{
     const removeButton = e.target.closest(".remove");
+    const readButton = e.target.closest(".read-status");
     if(removeButton){
         library=library.filter((book)=>{return book.id !== removeButton.closest(".card").dataset.id});
         showLibrary();
         if(shelf.textContent===''){
             shelf.textContent="It seems that your library is empty. Add books with the button below.";
+        }
+    }else if(readButton){
+        const card = readButton.closest(".card");
+        const bookToChange = library.find((book)=> book.id===card.dataset.id);
+        if(bookToChange.hasRead === "Yes"){
+            bookToChange.hasRead="No";
+            card.children[3].textContent="Read: No";
+        }else{
+            bookToChange.hasRead="Yes";
+            card.children[3].textContent="Read: Yes";
         }
     }
 });
