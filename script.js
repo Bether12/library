@@ -16,6 +16,16 @@ function Book(title, author, pages, hasRead, notes){
     this.notes = notes;
 }
 
+Book.prototype.toggleRead = function(){
+    if(this.hasRead === "Yes"){
+        this.hasRead="No";
+        return this.hasRead;
+    }else{
+        this.hasRead="Yes";
+        return this.hasRead;
+    }
+};
+
 function addBookToLibrary(title, author, pages, hasRead, notes){
     const newBook = new Book(title, author, pages, hasRead, notes);
     library.push(newBook);
@@ -90,12 +100,6 @@ shelf.addEventListener("click", (e)=>{
     }else if(readButton){
         const card = readButton.closest(".card");
         const bookToChange = library.find((book)=> book.id===card.dataset.id);
-        if(bookToChange.hasRead === "Yes"){
-            bookToChange.hasRead="No";
-            card.children[3].textContent="Read: No";
-        }else{
-            bookToChange.hasRead="Yes";
-            card.children[3].textContent="Read: Yes";
-        }
+        card.children[3].textContent=`Read: ${bookToChange.toggleRead()}`;
     }
 });
