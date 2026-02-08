@@ -22,10 +22,16 @@ function addBookToLibrary(title, author, pages, hasRead, notes){
 }
 
 function showLibrary(){
+    if(shelf.hasChildNodes()){
+        for(child of shelf.childNodes){
+            child.remove();
+        }
+    }
     for (let book of library){
         if(!shelf){
             return;
         }
+
         const bookCard = document.createElement("div");
         bookCard.classList.add("card");
         bookCard.dataset.id = book.id;
@@ -45,28 +51,44 @@ function showLibrary(){
         const notes = document.createElement("p");
         notes.textContent="Additional information: "+book.notes;
 
-        bookCard.append(title, author, pages, hasRead, notes);
-        shelf.append(bookCard);
+        const remove = document.createElement("button");
+        remove.classList.add("remove");
+        remove.textContent="Remove Book";
+        //TODO: Implement readStatus
+        const readStatus = document.createElement("button");
+        readStatus.classList.add("read-status");
+        readStatus.textContent="Change Read";
+
+        bookCard.append(title, author, pages, hasRead, notes, remove, readStatus);
+        shelf.appendChild(bookCard);
     }
     
 }
 
-const addBook = document.querySelector("#addBook")
+const addBook = document.querySelector("#addBook");
+const form = document.querySelector("form");
 
 addBook.addEventListener("click", ()=>{
-    const form = document.querySelector("form");
-    const add = document.querySelector("#add");
     form.reset();
     dialog.showModal();
-    add.addEventListener("click", (e)=>{
-        if(!form.checkValidity()){
-            return;
-        }
-        e.preventDefault();
-        shelf.textContent='';
-        addBookToLibrary(form.elements["title"].value, form.elements["author"].value, 
-            form.elements["pages"].value, form.elements["has-read"].value, form.elements["notes"].value);
-        dialog.close();
+});
+form.addEventListener("submit", (e)=>{
+    if(!form.checkValidity()){
+        return;
+    }
+    shelf.textContent='';
+    addBookToLibrary(form.elements["title"].value, form.elements["author"].value, 
+        form.elements["pages"].value, form.elements["has-read"].value, form.elements["notes"].value);
+    showLibrary();
+});
+
+shelf.addEventListener("click", (e)=>{
+    const removeButton = e.target.closest(".remove");
+    if(removeButton){
+        library=library.filter((book)=>{return book.id !== removeButton.closest(".card").dataset.id});
         showLibrary();
-    });
+        if(shelf.textContent===''){
+            shelf.textContent="It seems that your library is empty. Add books with the button below.";
+        }
+    }
 });
