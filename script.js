@@ -4,27 +4,26 @@ const shelf = document.querySelector(".shelf");
 shelf.textContent="It seems that your library is empty. Add books with the button below.";
 const dialog = document.querySelector("dialog");
 
-function Book(title, author, pages, hasRead, notes){
-    if(!new.target){
-        throw Error("You must use the new keyword");
+class Book{
+    constructor(title, author, pages, hasRead, notes){
+        this.id = crypto.randomUUID();
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.hasRead = hasRead;
+        this.notes = notes;
     }
-    this.id = crypto.randomUUID();
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
-    this.hasRead = hasRead;
-    this.notes = notes;
-}
 
-Book.prototype.toggleRead = function(){
-    if(this.hasRead === "Yes"){
-        this.hasRead="No";
-        return this.hasRead;
-    }else{
-        this.hasRead="Yes";
-        return this.hasRead;
+    toggleRead(){
+        if(this.hasRead === "Yes"){
+            this.hasRead="No";
+            return this.hasRead;
+        }else{
+            this.hasRead="Yes";
+            return this.hasRead;
+        }
     }
-};
+}
 
 function addBookToLibrary(title, author, pages, hasRead, notes){
     const newBook = new Book(title, author, pages, hasRead, notes);
